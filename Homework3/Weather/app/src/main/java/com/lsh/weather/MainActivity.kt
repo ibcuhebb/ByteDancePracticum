@@ -91,38 +91,17 @@ class MainActivity : AppCompatActivity() {
     /** 按钮选中和未选中状态 */
     private fun setCityButtonSelected(city: String) {
 
-        val default = R.style.CityButtonStyle
-        val selected = R.style.CityButtonStyle_Selected
-
-        // 所有按钮先恢复默认
-        btnNanJing.setTextAppearance(default)
-        btnShangHai.setTextAppearance(default)
-        btnBeiJing.setTextAppearance(default)
-        btnShenZhen.setTextAppearance(default)
-
-        // 设置选中按钮
-        when (city) {
-            "南京" -> btnNanJing.setTextAppearance(selected)
-            "上海" -> btnShangHai.setTextAppearance(selected)
-            "北京" -> btnBeiJing.setTextAppearance(selected)
-            "深圳" -> btnShenZhen.setTextAppearance(selected)
-        }
+        btnNanJing.isSelected = city == "南京"
+        btnShangHai.isSelected = city == "上海"
+        btnBeiJing.isSelected = city == "北京"
+        btnShenZhen.isSelected = city == "深圳"
     }
 
     /** 按钮选中和未选中状态 */
     private fun setBottomNavSelected(tab: String) {
 
-        val default = R.style.BottomNavStyle
-        val selected = R.style.BottomNavStyle_Selected
-
-        btnCity.setTextAppearance(default)
-        btnPredict.setTextAppearance(default)
-
-        if (tab == "city") {
-            btnCity.setTextAppearance(selected)
-        } else {
-            btnPredict.setTextAppearance(selected)
-        }
+        btnCity.isSelected = tab == "city"
+        btnPredict.isSelected = tab != "city"
     }
 
 
@@ -143,10 +122,10 @@ class MainActivity : AppCompatActivity() {
                     tvTemp.text = data.temperature
                     tvDayWeather.text = data.weather
                     tvDayTemp.text = data.temperature
-                    tvDayWind.text = data.winddirection + " " + data.windpower
+                    tvDayWind.text = data.winddirection + " " + data.windpower + "级"
                     tvNightWeather.text = data.weather
                     tvNightTemp.text = data.temperature
-                    tvNightWind.text = data.winddirection + " " + data.windpower
+                    tvNightWind.text = data.winddirection + " " + data.windpower + "级"
                 }
             }
 

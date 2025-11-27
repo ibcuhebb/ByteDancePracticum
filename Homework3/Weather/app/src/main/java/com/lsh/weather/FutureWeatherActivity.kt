@@ -70,17 +70,8 @@ class FutureWeatherActivity : AppCompatActivity() {
 
     private fun setBottomNavSelected(tab: String) {
 
-        val default = R.style.BottomNavStyle
-        val selected = R.style.BottomNavStyle_Selected
-
-        btnCity.setTextAppearance(default)
-        btnPredict.setTextAppearance(default)
-
-        if (tab == "city") {
-            btnCity.setTextAppearance(selected)
-        } else {
-            btnPredict.setTextAppearance(selected)
-        }
+        btnCity.isSelected = tab == "city"
+        btnPredict.isSelected = tab != "city"
     }
 
 

@@ -34,7 +34,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="广州"
+                android:layout_marginTop="30dp"
+                android:text="南京"
                 android:textColor="#FFFFFF"
                 android:textSize="36sp"
                 android:textStyle="bold" />
@@ -69,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="8dp"
-                android:text="最高：25° 最低：18°"
+                android:text="最高：15° 最低：3°"
                 android:textColor="#EAF4FF"
                 android:textSize="14sp" />
 
@@ -326,23 +327,47 @@
 
                 <Button
                     android:id="@+id/btnNanJing"
-                    style="@style/CityButtonStyle_Selected"
-                    android:text="南京" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_selector"
+                    android:text="南京"
+                    android:duplicateParentState="false"
+                    android:clickable="true"
+                    android:focusable="true"/>
 
                 <Button
                     android:id="@+id/btnShangHai"
-                    style="@style/CityButtonStyle"
-                    android:text="上海" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_selector"
+                    android:text="上海"
+                    android:duplicateParentState="false"
+                    android:clickable="true"
+                    android:focusable="true"/>
 
                 <Button
                     android:id="@+id/btnBeiJing"
-                    style="@style/CityButtonStyle"
-                    android:text="北京" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_selector"
+                    android:text="北京"
+                    android:duplicateParentState="false"
+                    android:clickable="true"
+                    android:focusable="true"/>
 
                 <Button
                     android:id="@+id/btnShenZhen"
-                    style="@style/CityButtonStyle"
-                    android:text="深圳" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_selector"
+                    android:text="深圳"
+                    android:duplicateParentState="false"
+                    android:clickable="true"
+                    android:focusable="true"/>
             </LinearLayout>
 
             <!-- 底部导航 -->
@@ -355,13 +380,27 @@
 
                 <Button
                     android:id="@+id/btnCity"
-                    style="@style/BottomNavStyle"
-                    android:text="城市" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="城市"
+                    android:drawableLeft="@drawable/location"
+                    android:background="@drawable/btn_selector"
+                    android:duplicateParentState="false"
+                    android:clickable="true"
+                    android:focusable="true"/>
 
                 <Button
                     android:id="@+id/btnPredict"
-                    style="@style/BottomNavStyle"
-                    android:text="预测" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="预测"
+                    android:drawableLeft="@drawable/predict"
+                    android:background="@drawable/btn_selector"
+                    android:duplicateParentState="false"
+                    android:clickable="true"
+                    android:focusable="true"/>
             </LinearLayout>
 
         </LinearLayout>

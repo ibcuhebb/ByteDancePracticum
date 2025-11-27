@@ -27,11 +27,11 @@ class WeatherForecastAdapter(private val list: List<FutureWeather>) :
 
     override fun onBindViewHolder(holder: WeatherForecastViewHolder, position: Int) {
         val item = list[position]
-        holder.week.text = item.week
+        holder.week.text = numberToWeek(item.week)
         holder.date.text = item.date
         holder.weatherText.text = item.dayweather
-        holder.tempHigh.text = item.daytemp
-        holder.tempLow.text = item.nighttemp
+        holder.tempHigh.text = item.daytemp + "°"
+        holder.tempLow.text = item.nighttemp + "°"
 
         // ✨ 使用天气文本选择图标
         holder.weatherIcon.setImageResource(
@@ -41,6 +41,22 @@ class WeatherForecastAdapter(private val list: List<FutureWeather>) :
 
     override fun getItemCount(): Int = list.size
 
+
+    private fun numberToWeek(weekValue: String?): String {
+        if (weekValue.isNullOrBlank()) return ""
+        val num = weekValue.toIntOrNull() ?: return weekValue
+        val adjusted = if (num % 7 == 0) 7 else num % 7
+        return when (adjusted) {
+            1 -> "星期一"
+            2 -> "星期二"
+            3 -> "星期三"
+            4 -> "星期四"
+            5 -> "星期五"
+            6 -> "星期六"
+            7 -> "星期日"
+            else -> weekValue
+        }
+    }
     private fun getWeatherIcon(weatherText: String): Int {
         return when {
             weatherText.contains("晴") -> R.drawable.weather_sunny

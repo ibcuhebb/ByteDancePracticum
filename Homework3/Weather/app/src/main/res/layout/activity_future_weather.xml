@@ -34,7 +34,7 @@
         android:id="@+id/rvWeather"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_weight="2"
         android:paddingTop="20dp"
         android:visibility="gone"/>
 
@@ -50,23 +50,35 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="horizontal"
-        android:layout_marginBottom="110dp"
+        android:layout_marginBottom="0dp"
         android:layout_gravity="bottom"
         >
 
 
         <Button
             android:id="@+id/btnCity"
-            style="@style/BottomNavStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="城市"
             android:drawableLeft="@drawable/location"
+            android:background="@drawable/btn_selector"
+            android:duplicateParentState="false"
+            android:clickable="true"
+            android:focusable="true"
             />
 
         <Button
             android:id="@+id/btnPredict"
-            style="@style/BottomNavStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="预测"
-            android:drawableLeft="@drawable/predict"/>
+            android:drawableLeft="@drawable/predict"
+            android:background="@drawable/btn_selector"
+            android:duplicateParentState="false"
+            android:clickable="true"
+            android:focusable="true"/>
     </LinearLayout>
 
 </LinearLayout>

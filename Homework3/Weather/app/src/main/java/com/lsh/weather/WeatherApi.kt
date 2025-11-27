@@ -24,7 +24,7 @@ object WeatherApi {
     private const val TAG = "WorldBankApi"
 
     // API 基础地址
-    private const val BASE_URL = "https://api.worldbank.org/v2/"
+    private const val BASE_URL = "https://restapi.amap.com/v3/weather/weatherInfo"
 
     // API KEY
     private const val KEY = "a47f044aaa3fad0e1383b7d07cf59c1d"
@@ -170,7 +170,13 @@ object WeatherApi {
                         val json = response.body!!.string()
                         val jsonObject = JsonParser.parseString(json).asJsonObject
 
-                        val casts = jsonObject.getAsJsonArray("casts")
+                        val forecasts = jsonObject.getAsJsonArray("forecasts")
+                        if (forecasts.size() == 0) {
+                            mainHandler.post { callback.onError(Exception("无数据")) }
+                            return
+                        }
+
+                        val casts = forecasts[0].asJsonObject.getAsJsonArray("casts")
                         if (casts.size() == 0) {
                             mainHandler.post { callback.onError(Exception("无数据")) }
                             return
@@ -180,13 +186,6 @@ object WeatherApi {
 
 
                         for(element in casts){
-                            /*val futureWeather = FutureWeather(
-                                date = element.get("date").asString,
-                                week = element.get("week").asString,
-                                dayweather = element.get("dayweather").asString + "°",
-                                daytemp = element.get("daytemp").asString,
-                                nighttemp = element.get("nighttemp").asString
-                            )*/
                             val futureWeather = gson.fromJson(element, FutureWeather::class.java)
                             futureWeathers.add(futureWeather)
                         }
