@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:layout_marginBottom="12dp"
+    android:padding="16dp"
+    android:background="@drawable/bg_forecast_card"
+    android:clipToOutline="true">
+
+    <!-- 左侧：星期 -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tvWeek"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="今天"
+            android:textSize="17sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="01-06"
+            android:textSize="14sp"
+            android:textColor="#E0FFFFFF"/>
+    </LinearLayout>
+
+    <!-- 天气图标 -->
+    <ImageView
+        android:id="@+id/ivWeatherIcon"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="90dp"
+        android:src="@drawable/weather_unknown"/>
+
+    <!-- 天气文本 -->
+    <TextView
+        android:id="@+id/tvWeatherText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_toEndOf="@id/ivWeatherIcon"
+        android:layout_marginStart="8dp"
+        android:text="晴"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"/>
+
+    <!-- 最高温 -->
+    <TextView
+        android:id="@+id/tvTempHigh"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="13dp"
+        android:text="25°"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"/>
+
+    <!-- 最低温 -->
+    <TextView
+        android:id="@+id/tvTempLow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toStartOf="@id/tvTempHigh"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="13dp"
+        android:text="18°"
+        android:textColor="#E0FFFFFF"
+        android:textSize="16sp"/>
+
+</RelativeLayout>
